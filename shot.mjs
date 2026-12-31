@@ -1,0 +1,8 @@
+import {chromium} from 'playwright';
+import fs from 'fs';import http from 'http';import path from 'path';
+export async function open(w,h){const root=process.cwd();const ty={'.html':'text/html','.js':'text/javascript','.gltf':'application/json','.json':'application/json','.jpg':'image/jpeg','.png':'image/png'};
+ const s=http.createServer((q,r)=>{const f=path.join(root,decodeURIComponent(q.url.split('?')[0]));fs.readFile(f,(e,d)=>{if(e){console.log('404',f);r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':ty[path.extname(f)]||'application/octet-stream'});r.end(d)})});await new Promise(k=>s.listen(0,'127.0.0.1',k));
+ const b=await chromium.launch({executablePath:process.env.CHROME_PATH||undefined,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage();p.setDefaultTimeout(600000);p.on('console',m=>{if(m.type()=='error'||m.text().includes('rror'))console.log('LOG',m.text().slice(0,1500))});p.on('pageerror',e=>{console.log('ERR',e.message,e.stack);if(process.argv[1].endsWith('shot.mjs'))setTimeout(()=>process.exit(1),500)});
+ await p.goto(`http://127.0.0.1:${s.address().port}/index.html?w=${w}&h=${h}${process.env.Q||''}`);await p.waitForFunction('window.ready',null,{timeout:300000});return {p,close:async()=>{await b.close();s.close()}}}
+if(process.argv[1].endsWith('shot.mjs')){const [w,h,...ts]=process.argv.slice(2).map(Number);const {p,close}=await open(w,h);console.log(await p.evaluate('JSON.stringify(window.box)'));fs.mkdirSync('out',{recursive:true});
+ for(const t of ts){const a=Date.now();const d=await p.evaluate(t=>window.grab(t),t);fs.writeFileSync(`out/s_${t}.jpg`,Buffer.from(d.split(',')[1],'base64'));console.log(t,(Date.now()-a)/1000)}await close()}

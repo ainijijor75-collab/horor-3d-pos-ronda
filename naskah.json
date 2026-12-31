@@ -1,0 +1,225 @@
+{
+ "judul": "Pos Ronda",
+ "narasi": [
+  {
+   "teks": "Pak RT, giliran keliling.",
+   "jeda": 1.2,
+   "tokoh": "kamu_ucap"
+  },
+  {
+   "teks": "Bawa kentongannya.",
+   "jeda": 1.2,
+   "tokoh": "sari"
+  },
+  {
+   "teks": "Sepi banget malam ini, Pak.",
+   "jeda": 1.2,
+   "tokoh": "kamu_ucap"
+  },
+  {
+   "teks": "Jangan bilang sepi.",
+   "jeda": 1.4,
+   "tokoh": "sari"
+  },
+  {
+   "teks": "Pak, itu siapa di ujung gang?",
+   "jeda": 1.4,
+   "tokoh": "kamu_ucap"
+  },
+  {
+   "teks": "Jangan disenter wajahnya.",
+   "jeda": 1.6,
+   "tokoh": "sari"
+  },
+  {
+   "teks": "Dia pindah, Pak. Lebih dekat.",
+   "jeda": 1.6,
+   "tokoh": "kamu_ucap"
+  },
+  {
+   "teks": "Mundur pelan-pelan. Jangan lari.",
+   "jeda": 1.6,
+   "tokoh": "sari"
+  },
+  {
+   "teks": "Pak, kentongannya bunyi sendiri!",
+   "jeda": 1.8,
+   "tokoh": "kamu_ucap"
+  },
+  {
+   "teks": "Pukul kentongannya lagi.",
+   "jeda": 1.8,
+   "tokoh": "sari",
+   "bisik": true
+  },
+  {
+   "teks": "Itu bukan saya.",
+   "jeda": 1.8,
+   "tokoh": "sari",
+   "bisik": true
+  },
+  {
+   "teks": "Pak RT, dia di depan kita.",
+   "jeda": 1.6,
+   "tokoh": "kamu_ucap"
+  },
+  {
+   "teks": "Pak RT, dia di depan kita.",
+   "jeda": 1.8,
+   "tokoh": "sari",
+   "bisik": true
+  },
+  {
+   "teks": "Lari, Pak!",
+   "jeda": 1.6,
+   "tokoh": "kamu_ucap"
+  }
+ ],
+ "ekor": 3.6,
+ "kunci": {
+  "lihat": "n4-1.0",
+  "kedip1": "n6-1.2",
+  "kedip2": "n7+2.2",
+  "kentong": "n8+2.0",
+  "gelap": "n11-1.5",
+  "depan": "n11"
+ },
+ "potong": [
+  "lihat",
+  "kedip1",
+  "gelap"
+ ],
+ "layar_tambahan": [
+  {
+   "dari": 0,
+   "sampai": 3.0,
+   "teks": "POS RONDA — PART 1 · 01.30"
+  },
+  {
+   "dari": "n1",
+   "sampai": "n1+3.5",
+   "teks": "Pak RT"
+  },
+  {
+   "dari": "kedip1",
+   "sampai": "kedip1+4.0",
+   "teks": "KAMU MENYADARI: dia hanya bergerak saat lampu mati."
+  },
+  {
+   "dari": "akhir-3.6",
+   "sampai": "akhir",
+   "teks": "PUKUL KENTONGAN  /  LARI KE MASJID"
+  }
+ ],
+ "efek": [
+  {
+   "jenis": "ketuk3",
+   "t": "kentong",
+   "kali": 3,
+   "jarak": 0.45,
+   "bahan": "kayu",
+   "keras": 1.1
+  },
+  {
+   "jenis": "jantung",
+   "dari": "n5",
+   "sampai": "akhir",
+   "keras": 0.09
+  },
+  {
+   "jenis": "dentum",
+   "t": "kedip1",
+   "keras": 0.7
+  },
+  {
+   "jenis": "dentum",
+   "t": "gelap",
+   "keras": 0.85
+  },
+  {
+   "jenis": "jumpscare",
+   "t": "depan+0.3"
+  }
+ ],
+ "suasana": {
+  "jangkrik": [
+   [
+    0,
+    0.5
+   ],
+   [
+    "gelap",
+    0.1
+   ]
+  ],
+  "angin": [
+   [
+    0,
+    0.3
+   ],
+   [
+    "akhir",
+    0.5
+   ]
+  ]
+ },
+ "musik": {
+  "gaya": "gamelan",
+  "benih": 4,
+  "keras": 0.38,
+  "putus": [
+   [
+    "n9",
+    "akhir"
+   ]
+  ]
+ },
+ "visual": {
+  "grain": [
+   [
+    0,
+    0.5
+   ],
+   [
+    "akhir",
+    0.8
+   ]
+  ],
+  "lensa": [
+   [
+    0,
+    0.25
+   ]
+  ],
+  "kabut": [
+   [
+    0,
+    0.14
+   ],
+   [
+    "akhir",
+    0.3
+   ]
+  ],
+  "pantulan": [
+   [
+    0,
+    0.3
+   ]
+  ],
+  "glitch": [
+   [
+    "gelap",
+    0
+   ],
+   [
+    "gelap+0.05",
+    0.9
+   ],
+   [
+    "gelap+0.45",
+    0
+   ]
+  ]
+ }
+}

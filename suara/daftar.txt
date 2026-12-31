@@ -1,0 +1,14 @@
+n0  [kamu_ucap]  Pak RT, giliran keliling.
+n1  [sari]  Bawa kentongannya.
+n2  [kamu_ucap]  Sepi banget malam ini, Pak.
+n3  [sari]  Jangan bilang sepi.
+n4  [kamu_ucap]  Pak, itu siapa di ujung gang?
+n5  [sari]  Jangan disenter wajahnya.
+n6  [kamu_ucap]  Dia pindah, Pak. Lebih dekat.
+n7  [sari]  Mundur pelan-pelan. Jangan lari.
+n8  [kamu_ucap]  Pak, kentongannya bunyi sendiri!
+n9  [sari, berbisik]  Pukul kentongannya lagi.
+n10  [sari, berbisik]  Itu bukan saya.
+n11  [kamu_ucap]  Pak RT, dia di depan kita.
+n12  [sari, berbisik]  Pak RT, dia di depan kita.
+n13  [kamu_ucap]  Lari, Pak!

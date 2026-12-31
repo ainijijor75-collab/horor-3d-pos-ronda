@@ -1,0 +1,8 @@
+node_modules
+.venv
+out/
+__pycache__/
+tex/
+m/
+suara/mentah-ai-studio.wav
+suara/jadi/

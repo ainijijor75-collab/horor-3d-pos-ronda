@@ -1,0 +1,54 @@
+name: Render Pos Ronda
+on:
+  workflow_dispatch:
+    inputs:
+      lebar: {description: Lebar, default: "1080"}
+      tinggi: {description: Tinggi, default: "1920"}
+      nama: {description: Nama file hasil, default: "Jembatan_Bambu"}
+      shard: {description: "Daftar shard JSON", default: "[0,1,2,3]"}
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(inputs.shard) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: npm install
+      - run: npx playwright install --with-deps chromium
+      - run: pip install soundfile scipy numpy
+      - run: python3 dl.py
+      - run: python3 suara.py && python3 jadwal.py
+      - run: SHARD=${{ matrix.shard }} NSHARD=${{ strategy.job-total }} LEBAR=${{ inputs.lebar }} TINGGI=${{ inputs.tinggi }} node render.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seg${{ matrix.shard }}
+          path: out/seg${{ matrix.shard }}.mp4
+  gabung:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+      - run: pip install soundfile scipy numpy
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: seg*
+          path: out
+          merge-multiple: true
+      - run: python3 suara.py && python3 jadwal.py && python3 musik.py && python3 audio.py
+      - run: bash gabung.sh ${{ inputs.nama }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.nama }}
+          path: out/${{ inputs.nama }}.mp4
