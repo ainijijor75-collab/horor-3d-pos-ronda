@@ -63,7 +63,7 @@ const hantu=orang({baju:[.55,.58,.55],celana:[.4,.42,.4],pakaian:'gaun',rambut:'
 hantu.scale.set(1,1.22,1);
 hantu.position.set(.3,0,-20);G.add(hantu);
 const bulan=lampuSorot({warna:0xbdd2ff,kuat:34,pos:[-6,10,4],target:[0,0,-10],sudut:.8,kabut:.35});
-const senter=lampuSorot({warna:0xfff2d8,kuat:34,pos:[0,1.6,2],target:[0,1,-8],sudut:.5,kabut:.3});
+const senter=lampuSorot({warna:0xfff2d8,kuat:26,pos:[0,1.6,2],target:[0,1,-8],sudut:.5,kabut:.3});
 debu();
 const kedip=(t,a)=>t>a&&t<a+.9?(Math.sin(t*40)>0?.15:1):1;
 function susun(t){
@@ -82,11 +82,11 @@ function susun(t){
   // lampu berkedip lalu mati
   const faktor=Math.min(kedip(t,K.kedip1),kedip(t,K.kedip2))*(t>=K.gelap?.06:1);
   for(const L of lampuJalan){
-    L.l.intensity=9*faktor;
+    L.l.intensity=6*faktor;
     L.bohlam.material.color.set(faktor>.5?0xffb066:0x3a3f45);}
   senter.l.intensity=t>=K.gelap?16+10*Math.sin(t*23):34;
-  hemi.intensity=.65;
-  suasana('malam','malam',.3);
+  hemi.intensity=.32;
+  suasana('malam','malam',.55);
   return {camZ};
 }
 const halus=x=>x*x*(3-2*x);
