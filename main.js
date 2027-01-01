@@ -26,6 +26,14 @@ for(const dx of[-1.1,1.1])for(const dz of[-.8,.8])
   B.kotak(kayu,.1,2.3,.1,-2.9+dx,1.15,3.4+dz,1);
 B.kotak(atap,3.1,.12,2.5,-2.9,2.45,3.4,1);
 B.kotak(kayu,2.4,.08,.5,-2.9,.75,3.4,1);
+for(let i=0;i<5;i++){const z=-1-i*7;
+  B.kotak(kayu,.06,1.7,.06,-2.15,.85,z,1);B.kotak(kayu,.06,1.7,.06,-2.15,.85,z-2.2,1);
+  B.kotak(kayu,.03,.03,2.2,-2.15,1.68,z-1.1,1);
+  B.kotak(dinding,.5,.7,.03,-2.15,1.3,z-.6,1);
+  B.kotak(atap,.45,.6,.03,-2.15,1.35,z-1.6,1);}
+for(let i=0;i<6;i++){const z=-3-i*6;
+  B.kotak(kayu,.55,.4,.55,2.05,.2,z,1);
+  B.kotak(kayu,.45,.35,.45,2.0,.58,z+.1,1);}
 B.jadi(G);
 tabur(G,await muat('shrub_02'),Array.from({length:22},()=>[(Math.random()<.5?-1:1)*(2.6+Math.random()*2),0,3-Math.random()*36,.5+Math.random()*.6]));
 tabur(G,await muat('fern_02'),Array.from({length:16},()=>[(Math.random()<.5?-1:1)*(2.4+Math.random()*1.6),0,3-Math.random()*36,.35+Math.random()*.4]));
@@ -43,14 +51,12 @@ for(let i=0;i<4;i++){
   lampuJalan.push({bohlam,l:l.l,z});
 }
 // Pak RT: tua, peci, sarung, tongkat
-const pakRT=orang({baju:[.30,.34,.30],celana:[.20,.26,.20],rambut:'',kulit:[.44,.32,.23]});
+const pakRT=orang({baju:[.04,.05,.04],celana:[.20,.26,.20],rambut:'',kulit:[.34,.24,.17]});
 pakRT.scale.set(.96,.92,.96);
 const uban=new T.MeshStandardMaterial({color:0xd8d8d8,roughness:.9});
-const rambutUban=new T.Mesh(new T.SphereGeometry(.12,16,12),uban);
-rambutUban.position.set(0,1.53,-.03);rambutUban.scale.set(.92,.72,.92);pakRT.add(rambutUban);
-const peci=new T.Mesh(new T.CylinderGeometry(.115,.125,.11,18),
+const peci=new T.Mesh(new T.CylinderGeometry(.095,.105,.09,18),
   new T.MeshStandardMaterial({color:0x141414,roughness:.85}));
-peci.position.set(0,1.63,0);pakRT.add(peci);
+peci.position.set(0,1.60,0);pakRT.add(peci);
 const sarung=new T.Mesh(new T.CylinderGeometry(.20,.26,.85,16,1,true),
   new T.MeshStandardMaterial({color:0x2e4a5a,roughness:.95,side:T.DoubleSide}));
 sarung.position.set(0,.55,0);pakRT.add(sarung);
@@ -61,9 +67,20 @@ pakRT.position.set(-1.1,0,2.2);G.add(pakRT);
 // hantu tinggi di ujung gang
 const hantu=orang({baju:[.55,.58,.55],celana:[.4,.42,.4],pakaian:'gaun',rambut:'menutup',mata:'hitam',kulit:[.55,.58,.52]});
 hantu.scale.set(1,1.22,1);
-hantu.position.set(.3,0,-20);G.add(hantu);
+hantu.position.set(.3,0,-20);hantu.rotation.y=Math.PI;G.add(hantu);
 const bulan=lampuSorot({warna:0xbdd2ff,kuat:34,pos:[-6,10,4],target:[0,0,-10],sudut:.8,kabut:.35});
-const senter=lampuSorot({warna:0xfff2d8,kuat:26,pos:[0,1.6,2],target:[0,1,-8],sudut:.5,kabut:.3});
+const senter=lampuSorot({warna:0xfff2d8,kuat:15,pos:[.45,1.5,2],target:[0,1,-8],sudut:.5,kabut:.3});
+const senterBenda=new T.Group();
+const badanSenter=new T.Mesh(new T.CylinderGeometry(.035,.045,.17,14),
+  new T.MeshStandardMaterial({color:0x1c1e22,roughness:.4,metalness:.6}));
+badanSenter.rotation.x=Math.PI/2;senterBenda.add(badanSenter);
+const kacaSenter=new T.Mesh(new T.CircleGeometry(.04,16),
+  new T.MeshBasicMaterial({color:0xfff3cf}));
+kacaSenter.position.z=-.09;kacaSenter.rotation.y=Math.PI;senterBenda.add(kacaSenter);
+const tanganSenter=new T.Mesh(new T.SphereGeometry(.055,12,10),
+  new T.MeshStandardMaterial({color:0x6b4a33,roughness:.7}));
+tanganSenter.scale.set(1,.8,1.3);tanganSenter.position.set(0,-.045,.03);senterBenda.add(tanganSenter);
+G.add(senterBenda);
 debu();
 const kedip=(t,a)=>t>a&&t<a+.9?(Math.sin(t*40)>0?.15:1):1;
 function susun(t){
@@ -77,14 +94,15 @@ function susun(t){
   hantu.gerak(t,{jarak:dekat*.4,gaya:'seret'});
   // Pak RT jalan di samping kamera
   pakRT.position.z=camZ-1.5;pakRT.position.x=-.35;
-  pakRT.rotation.y=Math.PI+(t>K.kedip2?.35:0);
+  pakRT.rotation.y=(t>K.kedip2?.35:0);
   pakRT.gerak(t,{jarak:maju*.9});
   // lampu berkedip lalu mati
   const faktor=Math.min(kedip(t,K.kedip1),kedip(t,K.kedip2))*(t>=K.gelap?.06:1);
   for(const L of lampuJalan){
     L.l.intensity=6*faktor;
     L.bohlam.material.color.set(faktor>.5?0xffb066:0x3a3f45);}
-  senter.l.intensity=t>=K.gelap?16+10*Math.sin(t*23):34;
+  senterBenda.position.set(.58,1.02,camZ-.5);
+  senter.l.intensity=t>=K.gelap?8+5*Math.sin(t*23):15;
   hemi.intensity=.32;
   suasana('malam','malam',.55);
   return {camZ};

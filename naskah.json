@@ -113,6 +113,13 @@
  ],
  "efek": [
   {
+   "jenis": "langkah",
+   "dari": 0,
+   "sampai": "lihat",
+   "tempo": 1.9,
+   "keras": 0.5
+  },
+  {
    "jenis": "ketuk3",
    "t": "kentong",
    "kali": 3,
