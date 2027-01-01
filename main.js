@@ -51,7 +51,7 @@ for(let i=0;i<4;i++){
   lampuJalan.push({bohlam,l:l.l,z});
 }
 // Pak RT: tua, peci, sarung, tongkat
-const pakRT=orang({baju:[.04,.05,.04],celana:[.20,.26,.20],rambut:'',kulit:[.34,.24,.17]});
+const pakRT=orang({baju:[.10,.12,.10],celana:[.20,.26,.20],rambut:'',kulit:[.34,.24,.17]});
 pakRT.scale.set(.96,.92,.96);
 const uban=new T.MeshStandardMaterial({color:0xd8d8d8,roughness:.9});
 const peci=new T.Mesh(new T.CylinderGeometry(.095,.105,.09,18),
@@ -101,7 +101,7 @@ function susun(t){
   for(const L of lampuJalan){
     L.l.intensity=6*faktor;
     L.bohlam.material.color.set(faktor>.5?0xffb066:0x3a3f45);}
-  senterBenda.position.set(.58,1.02,camZ-.5);
+  senterBenda.position.set(.52,.92,camZ-.42);senterBenda.scale.setScalar(1.5);
   senter.l.intensity=t>=K.gelap?8+5*Math.sin(t*23):15;
   hemi.intensity=.32;
   suasana('malam','malam',.55);
